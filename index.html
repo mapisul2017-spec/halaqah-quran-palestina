@@ -16,5 +16,13 @@
     src="https://script.google.com/macros/s/AKfycbz8wDarIVRrM_MxKrfnMjQdIsQnWLUVgeXrVIWH7ttgJmrB7jR93mlSM3G2nvfZaJiPFw/exec"
     title="Dashboard & Portal Donatur Halaqah Qur'an"
     allow="clipboard-write; fullscreen"></iframe>
+  <script>
+    /* Judul tab mengikuti aplikasi (mis. nama file PDF rekap) */
+    window.addEventListener("message", function (e) {
+      if (!/\.googleusercontent\.com$/.test(e.origin)) return;
+      var d = e.data || {};
+      if (typeof d.hqpTitle === "string" && d.hqpTitle.length < 150) document.title = d.hqpTitle || "Dashboard Halaqah Quran Palestina";
+    });
+  </script>
 </body>
 </html>
